@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6f0">
+  <title>Between Us — our little corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="gate" class="gate">
+    <section class="gate-card">
+      <div class="tiny-heart">♡</div>
+      <p class="eyebrow">A LITTLE PLACE FOR TWO</p>
+      <h1>Between Us<span>.</span></h1>
+      <p class="sub">A shared corner of the world, no matter how far apart.</p>
+      <form id="join-form">
+        <label for="name">What should we call you?</label>
+        <input id="name" maxlength="24" placeholder="Your name" required>
+        <label for="code">Your private room code</label>
+        <input id="code" type="password" placeholder="Room code" required>
+        <button class="primary" type="submit">Come on in <span>♡</span></button>
+        <p id="gate-error" class="error" role="alert"></p>
+      </form>
+      <p class="privacy">Just the two of you. Keep your room code private.</p>
+    </section>
+  </main>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-heart">♡</span> between us</a>
+      <div class="top-center"><span class="live-dot"></span><span id="presence">Connecting...</span></div>
+      <div class="top-right"><span class="date-label" id="today"></span><span class="avatar">♡</span></div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR LITTLE CORNER OF THE WORLD</p>
+        <h2>A little closer, <em>even from far away.</em></h2>
+        <p class="welcome-copy">Draw something, leave a note, or just let them know you're thinking of them.</p>
+      </div>
+      <div class="doodle" aria-hidden="true">♡</div>
+    </section>
+
+    <nav class="tabs" aria-label="Workspace">
+      <button class="tab active" data-tab="canvas">Our canvas</button>
+      <button class="tab" data-tab="notes">Little notes <span id="note-count" class="count">0</span></button>
+    </nav>
+
+    <section id="canvas-panel" class="panel">
+      <div class="panel-heading">
+        <div><h3>Our shared canvas</h3><p>Anything you draw, they can see.</p></div>
+        <button id="clear-canvas" class="quiet-button">Clear canvas</button>
+      </div>
+      <div class="drawing-card">
+        <div class="toolbar">
+          <div class="tool-group">
+            <button class="tool active" data-tool="pen" title="Pen" aria-label="Pen">✎</button>
+            <button class="tool" data-tool="eraser" title="Eraser" aria-label="Eraser">⌫</button>
+          </div>
+          <span class="tool-divider"></span>
+          <div class="colors" aria-label="Brush colors">
+            <button class="swatch selected" data-color="#51443f" style="--swatch:#51443f" aria-label="Brown"></button>
+            <button class="swatch" data-color="#d77f91" style="--swatch:#d77f91" aria-label="Rose"></button>
+            <button class="swatch" data-color="#d5a15c" style="--swatch:#d5a15c" aria-label="Gold"></button>
+            <button class="swatch" data-color="#819b91" style="--swatch:#819b91" aria-label="Sage"></button>
+            <button class="swatch" data-color="#8296b6" style="--swatch:#8296b6" aria-label="Blue"></button>
+          </div>
+          <span class="tool-divider"></span>
+          <label class="size-control" for="brush-size">Size <input id="brush-size" type="range" min="2" max="24" value="5"></label>
+          <span class="toolbar-spacer"></span>
+          <span class="sync-label"><span class="live-dot"></span> Live</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="canvas"></canvas><div class="canvas-hint" id="canvas-hint">Leave a little something here ♡</div></div>
+        <div class="canvas-footer"><span>Made together, from wherever you are.</span><span id="stroke-status">Your canvas is waiting</span></div>
+      </div>
+    </section>
+
+    <section id="notes-panel" class="panel hidden">
+      <div class="panel-heading">
+        <div><h3>Little notes</h3><p>Small words for someone special.</p></div>
+      </div>
+      <div class="note-composer">
+        <div class="composer-tabs"><button class="composer-tab active" data-kind="typed">Write a note</button><button class="composer-tab" data-kind="handwritten">Handwrite a note</button></div>
+        <div id="typed-composer">
+          <textarea id="note-text" maxlength="1000" placeholder="I was thinking about you..."></textarea>
+        </div>
+        <div id="hand-composer" class="hidden">
+          <canvas id="note-canvas"></canvas>
+          <div class="hand-actions"><button id="note-undo" class="quiet-button">Clear handwriting</button></div>
+        </div>
+        <div class="composer-bottom"><span class="note-hint">A little reminder that you're loved.</span><button id="send-note" class="primary small">Leave a note ♡</button></div>
+      </div>
+      <div class="notes-title"><h3>Notes we've left</h3><span id="notes-subtitle">A collection of little things</span></div>
+      <div id="notes-list" class="notes-list"><div class="empty-notes">Your little notes will live here. ♡</div></div>
+    </section>
+
+    <footer class="footer">A little space that belongs to both of you <span>♡</span></footer>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
