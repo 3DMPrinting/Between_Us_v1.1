@@ -10,14 +10,17 @@ const io = new Server(server, { maxHttpBufferSize: 1e6 });
 
 const PORT = process.env.PORT || 3000;
 
-// Room password: Render environment variable takes priority.
-const ROOM_PASSWORD =
-  process.env.ROOM_PASSWORD || "11/24/26";
+// Keep the room password in Render environment variables, never in GitHub.
+const ROOM_PASSWORD = process.env.ROOM_PASSWORD;
 
 // Supabase credentials must be configured in Render.
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!ROOM_PASSWORD) {
+  throw new Error("Missing ROOM_PASSWORD environment variable.");
+}
 
 if (!SUPABASE_URL) {
   throw new Error("Missing SUPABASE_URL environment variable.");
